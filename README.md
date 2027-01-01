@@ -48,10 +48,21 @@ This repository is the release-only distribution channel for the nmct desktop cl
 
 支持厂商：华为、华三、思科、锐捷、中兴。连接协议：SSH / Telnet（Telnet 为明文，界面上会提示风险）。
 
+## 技术栈
+
+- 后端：Go 1.26+，分层 `internal/app`（Wails 门面）→ `service` → `task`/`vendor`/`logx` → `driver`（SSH/Telnet）→ `store`（SQLite）/`secret`（系统密钥链）
+- 桌面：Wails v2.17.1（WebView2）
+- 前端：Vue 3 + TypeScript + Vite + Naive UI + xterm.js + diff2html
+- 存储：SQLite（`modernc.org/sqlite`，纯 Go）；密码存 Windows 凭据管理器（`zalando/go-keyring`）
+
 ## 环境要求
 
 - Windows 10 / 11（仅支持 Windows）
 - **WebView2 Runtime**：Windows 11 自带；Windows 10 需要单独安装，否则程序无法打开界面。可从微软官方下载：[WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/)（选 Evergreen Bootstrapper 或 Standalone Installer）
+- Go 1.26+
+- Node.js 20+ 与 npm
+- Wails CLI：`go install github.com/wailsapp/wails/v2/cmd/wails@latest`
+- 依赖下载建议设置代理：`GOPROXY=https://goproxy.cn,direct`；前端可用 `npm --registry https://registry.npmmirror.com`
 
 ## 数据与配置
 
