@@ -52,6 +52,7 @@ This repository is the release-only distribution channel for the nmct desktop cl
 
 - Windows 10 / 11（仅支持 Windows）
 - **WebView2 Runtime**：Windows 11 自带；Windows 10 需要单独安装，否则程序无法打开界面。可从微软官方下载：[WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/)（选 Evergreen Bootstrapper 或 Standalone Installer）
+
 ## 数据与配置
 
 - 数据目录：**固定为 EXE 同级的 `data/`（便携式）**，包含 `nmct.db`、`backups/`、`logs/`、`sessions/`、`exports/`、`config/`、`services/`；整个程序目录可直接搬移
