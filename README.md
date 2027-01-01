@@ -52,4 +52,22 @@ This repository is the release-only distribution channel for the nmct desktop cl
 
 - Windows 10 / 11（仅支持 Windows）
 - **WebView2 Runtime**：Windows 11 自带；Windows 10 需要单独安装，否则程序无法打开界面。可从微软官方下载：[WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/)（选 Evergreen Bootstrapper 或 Standalone Installer）
+## 数据与配置
+
+- 数据目录：**固定为 EXE 同级的 `data/`（便携式）**，包含 `nmct.db`、`backups/`、`logs/`、`sessions/`、`exports/`、`config/`、`services/`；整个程序目录可直接搬移
+- 导出目录按「功能 / 日期」分层：`exports/<功能>/<YYYY-MM-DD>/`
+- 旧版本 `%APPDATA%\nmct` 数据在首次启动时自动复制到 `data/`（已有数据库则跳过），随后弹窗选择删除或保留旧目录；不再提供模式切换
+- 厂商命令库：`<数据目录>/config/vendors.json`，缺失自动生成、损坏回退内置矩阵，可人工增删（含 `commands` 命令库）
+- 环境变量 `NMCT_DATA_DIR` 可覆盖数据目录（调试/测试用）
+- 迁移包：设置页可设迁移口令，导出/导入 AES-256-GCM 加密的 `.nmctpkg`
+
+## 安全说明
+
+- 设备密码只存 Windows 凭据管理器，数据库仅存引用
+- 导入导出默认不含密码；「含凭据导出」只导名称/用户名/是否设特权密码，导出前二次确认
+- CSV 导出末尾保留 `login_password` / `enable_password` 两个空列供人工填写（恒为空）；XLSX 模板需按列名填写
+- 审计与会话日志对常见密码字段做脱敏
+- SSH 主机密钥支持 `tofu` / `strict` / `insecure`；测试连接与删除设备时会清理本地缓存（`strict` 除外）
+- 迁移包使用用户口令（Argon2id 派生）加密，口令遗失无法恢复
+
 
