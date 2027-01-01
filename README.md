@@ -20,9 +20,7 @@ This repository is the release-only distribution channel for the nmct desktop cl
 
 面向网络运维人员的 Windows 桌面工具：集中管理网络设备、备份与比对配置、批量下发命令、做连通性诊断，并留下可追溯的审计记录。
 
-需求基线见 [PDR.md](PDR.md)，协作约束见 [AGENTS.md](AGENTS.md)。
-
-当前需求基线版本：**v2.53.0**（2026-12-31）。
+当前需求基线版本：**v2.55.0**（2026-12-31）。
 
 ## 功能
 
